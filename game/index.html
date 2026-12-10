@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>When the Mountain Calls — The ASCII Roguelike</title>
+<link rel="stylesheet" href="./style.css">
+</head>
+<body>
+<header>
+  <h1>WHEN THE MOUNTAIN CALLS</h1>
+  <p class="tagline">An ASCII roguelike · nine seeded regions · one @ adventurer · one quest per seed</p>
+</header>
+<main>
+  <div id="stage">
+    <canvas id="map" width="864" height="540"></canvas>
+    <div id="overlay-title" class="overlay">
+      <div class="panel">
+        <pre class="mountain">
+            /\
+           /  \
+          /    \
+         /      \
+        /________\
+        </pre>
+        <h2>WHEN THE MOUNTAIN CALLS</h2>
+        <p id="title-seed"></p>
+        <p id="title-quest"></p>
+        <p>Cross nine regions of the pass. Read the true clue.<br>
+        Gear opens the way. Death ends the run.</p>
+        <p class="keys">Move: arrows / WASD / vi keys &nbsp;·&nbsp; Wait: . &nbsp;·&nbsp; Herb: H &nbsp;·&nbsp; Rations: F &nbsp;·&nbsp; Look: E &nbsp;·&nbsp; Help: ?</p>
+        <p class="big">Press ENTER to begin &nbsp;·&nbsp; N for a new seed</p>
+      </div>
+    </div>
+    <div id="overlay-dead" class="overlay" style="display:none">
+      <div class="panel">
+        <h2>YOU DIED</h2>
+        <p id="end-dead-text"></p>
+        <p class="big">Press ENTER to try the same seed again</p>
+      </div>
+    </div>
+    <div id="overlay-win" class="overlay" style="display:none">
+      <div class="panel">
+        <h2>THE MOUNTAIN IS QUIET</h2>
+        <p id="end-win-text"></p>
+        <p class="big">Press ENTER to play the seed again</p>
+      </div>
+    </div>
+    <div id="overlay-help" class="overlay" style="display:none">
+      <div class="panel">
+        <h2>HOW TO PLAY</h2>
+        <p>Move with arrows, WASD or vi keys (h j k l). Every step is one turn; every enemy moves after you.</p>
+        <p>Bump an enemy to attack it. Bump a curse-stone to smash it. Step on ! to take gear, on ? to read a clue, on X to use an altar or shrine, on &gt; and &lt; to climb between regions.</p>
+        <p>Wolves hunt in packs: two beside you hit +1 each. Fight them in a corridor, one at a time — or slip away.</p>
+        <p>Wraiths shrug off dull steel. A silver dagger wounds them; torchlight holds them off.</p>
+        <p>A crevasse (~) needs rope &amp; piton. Rubble (*) needs climbing boots.</p>
+        <p>When the quest is done and you turn home, the pass changes: avalanche rubble, fresh wolves, storm fog.</p>
+        <p class="keys">. wait · H herb (+6 HP) · F rations (+4 HP) · E look · ? help · N new seed (title)</p>
+        <p class="big">Press ? or Esc to close</p>
+      </div>
+    </div>
+  </div>
+  <aside id="side">
+    <section><h3>RUN</h3><p id="hud-seed"></p><p id="hud-region"></p><p id="hud-turns"></p></section>
+    <section><h3>QUEST</h3><p id="hud-quest"></p><p id="hud-clue" class="clue"></p><p id="hud-rumor" class="rumor"></p><p id="hud-objective"></p></section>
+    <section><h3>ADVENTURER</h3><p id="hud-hp"></p><p id="hud-herbs"></p><p id="hud-gear"></p></section>
+    <section><h3>PASS</h3><p id="hud-pass"></p><p id="hud-threat" class="threat"></p></section>
+    <section><h3>LOG</h3><div id="log"></div></section>
+    <section class="credits"><p>All art drawn in ASCII by the author. No external assets. Built for make.fun.</p></section>
+  </aside>
+</main>
+<footer>
+  <p>Arrows / WASD move · . wait · H herb · F rations · E look · ? help · Every step is one turn · Death ends the run</p>
+</footer>
+<script type="module" src="./src/main.js"></script>
+</body>
+</html>
